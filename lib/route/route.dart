@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
+import '../feature/Sitter flow/bottom_nav_bar/view/bottom_navbar.dart';
 import '../feature/auth/forget_password/view/forget_password_screen.dart';
 import '../feature/auth/login/view/login_screen.dart';
 import '../feature/auth/register/view/register_screen.dart';
-import '../feature/bottom_nav_bar/view/bottom_navbar.dart';
 import '../feature/splash_screen/screen/splash_screen.dart';
 
 class AppRoute {

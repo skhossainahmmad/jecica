@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 
 import '../../../core/services_class/local_service/shared_preferences_helper.dart';
 import '../../../route/route.dart';
-import '../../bottom_nav_bar/view/bottom_navbar.dart';
+import '../../Sitter flow/bottom_nav_bar/view/bottom_navbar.dart';
 import '../../onboarding/view/onboarding_screen_one.dart';
 
 class SplashScreenController extends GetxController {

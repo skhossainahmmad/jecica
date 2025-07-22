@@ -100,7 +100,7 @@ class RegisterUserWidget extends StatelessWidget {
           ),
         )),
         const SizedBox(height: 10),
-        Align(
+        /*Align(
           alignment: Alignment.topLeft,
           child: Text(
             "Dog Name",
@@ -188,7 +188,7 @@ class RegisterUserWidget extends StatelessWidget {
         CustomTextField(
           controller: accountTextEditingController.food,
           hintText: "Food Preference",
-        ),
+        ),*/
         const SizedBox(height: 30),
       ],
     );
