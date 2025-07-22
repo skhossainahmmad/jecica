@@ -12,7 +12,6 @@ import 'package:http_parser/http_parser.dart';
 
 import '../../../../core/global_widegts/custom_toast.dart';
 import '../../../../core/network_caller/endpoints.dart';
-import '../../../bottom_nav_bar/view/bottom_navbar.dart';
 import '../dummy_data/all_traits_model.dart';
 
 class SignUpController extends GetxController {
@@ -267,7 +266,6 @@ class SignUpController extends GetxController {
 
       // Handle the response
       if (response.statusCode == 200) {
-        Get.offAll(() => BottomNavbar());
         EasyLoading.showSuccess('User data updated successfully');
         // Refresh user data
         if (kDebugMode) {

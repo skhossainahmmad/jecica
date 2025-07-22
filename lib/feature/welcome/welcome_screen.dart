@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../../../../core/global_widegts/bg_widget.dart';
 import '../../../../core/style/global_text_style.dart';
 import '../auth/login/view/login_screen.dart';
+import '../auth/register/view/register_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -60,6 +61,7 @@ class WelcomeScreen extends StatelessWidget {
                   _buildButton(
                     label: 'Sign up',
                     onTap: () {
+                      Get.to(RegisterScreen());
                       // Navigate to sign up screen
                     },
                     backgroundColor: const Color(0xFF995C2D),

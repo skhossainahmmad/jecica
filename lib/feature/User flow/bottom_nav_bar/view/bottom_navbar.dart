@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../core/const/navbar_image.dart';
+import '../../../../core/const/navbar_image.dart';
+import '../../massages/screen/user_massages_screen.dart';
+import '../../profile/screen/user_profile_screen.dart';
+import '../../track/screen/user_track_screen.dart';
+import '../../user home/screen/user_home_screen.dart';
 import '../controller/bottom_navbar_controller.dart';
 
-class BottomNavbar extends StatelessWidget {
-  BottomNavbar({super.key});
+class UserFlowBottomNavbar extends StatelessWidget {
+  UserFlowBottomNavbar({super.key});
 
   final BottomNavbarController controller = Get.put(BottomNavbarController());
 
   final List<Widget> pages = [
-    //Home(),
-    //SwipeUserPage(),
-    //UserListScreen(),
-    //FriendScreen(),
-    //Matches(),
-    //SocketChatView(),
-    //MapScreenWithDarkMode(),
-   // MyProfileView(),
+    UserHomeScreen(),
+    UserMassagesScreen(),
+    UserTrackScreen(),
+    UserProfileScreen()
   ];
 
   @override

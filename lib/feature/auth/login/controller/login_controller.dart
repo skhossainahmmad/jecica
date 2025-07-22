@@ -7,7 +7,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import '../../../../core/const/app_texts.dart';
 import '../../../../core/network_caller/endpoints.dart';
 import '../../../../core/services_class/local_service/shared_preferences_helper.dart';
-import '../../../bottom_nav_bar/view/bottom_navbar.dart';
 
 class LoginController extends GetxController {
   RxBool isPasswordVisible = false.obs;
@@ -103,7 +102,6 @@ class LoginController extends GetxController {
         //await SharedPreferencesHelper.saveFcmToken(fcmToken!);
 
         // Navigate to the next screen
-        Get.offAll(() => BottomNavbar()); // Replace with your home screen
       } else if (response.statusCode == 404) {
         EasyLoading.showError("Invalid email or password");
       } else {

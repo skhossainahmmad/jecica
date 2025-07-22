@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import '../../../../core/const/app_colors.dart';
 import '../../../../core/global_widegts/custom_button_container.dart';
 import '../../../../core/style/global_text_style.dart';
+import '../../../share location/screen/share_location_screen.dart';
 
 class PasswordChangeSuccess extends StatefulWidget {
   const PasswordChangeSuccess({super.key});
@@ -61,8 +62,7 @@ class _PasswordChangeSuccessState extends State<PasswordChangeSuccess> {
                 text: "Submit",
                 onTap: () {
                   // Example validation
-
-
+                  Get.to(ShareLocationScreen());
                   //Get.to(() => const PasswordChangeSuccess());
                 },
               ),

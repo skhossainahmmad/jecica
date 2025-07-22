@@ -7,6 +7,7 @@ import '../../../../core/const/icons_path.dart';
 import '../../../../core/global_widegts/custom_button_container.dart';
 import '../../../../core/global_widegts/custom_text_field.dart';
 import '../../../../core/style/global_text_style.dart';
+import '../../../User flow/profile/screen/user_profile_create_screen.dart';
 import '../controller/change_password_controller.dart';
 
 class ChangePasswordView extends StatelessWidget {
@@ -137,7 +138,7 @@ class ChangePasswordView extends StatelessWidget {
                 }
                 // You can also validate length or symbols here
 
-                Get.to(() => const PasswordChangeSuccess());
+                Get.to(CreatePetProfileScreen());
               },
             ),
           ],
