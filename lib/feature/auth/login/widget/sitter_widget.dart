@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../../core/global_widegts/custom_text_field.dart';
+import '../../../../core/style/global_text_style.dart';
+import '../../../account text editing controller/account_text_editing_controller.dart';
+
+class SitterWidget extends StatelessWidget {
+   SitterWidget({super.key});
+  final AccountTextEditingController accountTextEditingController = Get.put(AccountTextEditingController());
+  final RxString selectedRole = "User".obs;
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        const SizedBox(height: 20),
+        Align(
+          alignment: Alignment.topLeft,
+          child: Text(
+            "Email",
+            style: globalTextStyle(
+              color: const Color(0xFF11104A),
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const SizedBox(height: 5,),
+        CustomTextField(
+          controller: accountTextEditingController.email,
+          hintText: "e.g. merry_456@gmail.com",
+          suffixIcon: Image.asset("assets/icons/Message.png", width: 10),
+        ),
+        const SizedBox(height: 10),
+        Align(
+          alignment: Alignment.topLeft,
+          child: Text(
+            "Password",
+            style: globalTextStyle(
+              color: const Color(0xFF11104A),
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const SizedBox(height: 5,),
+        Obx(() => CustomTextField(
+          controller: accountTextEditingController.password,
+          hintText: "e.g. #123@156",
+          isObscure: !accountTextEditingController.iconVisible.value,
+          suffixIcon: IconButton(
+            icon: Icon(
+              accountTextEditingController.iconVisible.value ? Icons.visibility_off : Icons.visibility,
+              color: Colors.black,
+            ),
+            onPressed: () {
+              accountTextEditingController.iconVisible.value = !accountTextEditingController.iconVisible.value;
+            },
+          ),
+        )),
+        const SizedBox(height: 30),
+      ],
+    );
+  }
+}
