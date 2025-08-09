@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:johnchen0213/feature/dashboard/screen/client_requests_screen.dart';
+import 'package:johnchen0213/feature/dashboard/screen/home_dashboard_screen.dart';
 import '../feature/Sitter flow/bottom_nav_bar/view/bottom_navbar.dart';
 import '../feature/auth/forget_password/view/forget_password_screen.dart';
 import '../feature/auth/login/view/login_screen.dart';
@@ -19,7 +21,7 @@ class AppRoute {
   static String getDashboard() => dashboardScreen;
 
   static List<GetPage> routes = [
-    GetPage(name: splashScreen, page: () => const SplashScreen()),
+    GetPage(name: splashScreen, page: () => ClientRequestsScreen()),
     GetPage(name: loginScreen, page: () => LoginScreen()),
     GetPage(name: forgetScreen, page: () => ForgetPasswordScreen()),
     GetPage(name: registerScreen, page: () => RegisterScreen()),

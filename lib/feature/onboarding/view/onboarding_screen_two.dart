@@ -63,10 +63,7 @@ class OnboardingScreenTwo extends StatelessWidget {
                 },
                 imagePath: "assets/icons/double_arrow_FILL0_wght500_GRAD0_opsz48 1.png",
               ),
-              /* CustomButton2(
-                title: 'Next',
-                onPress: () => Get.to(() => const OnboardingScreenThree()),
-              ),*/
+              
               const SizedBox(height: 30),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
