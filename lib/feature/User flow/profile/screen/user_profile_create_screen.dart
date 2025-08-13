@@ -12,6 +12,11 @@ class CreatePetProfileScreen extends StatelessWidget {
   final TextEditingController breedController = TextEditingController();
   final TextEditingController aboutDogController = TextEditingController();
 
+  // New controllers and Rx variables
+  final TextEditingController weightController = TextEditingController();
+  final RxString vaccination = ''.obs;
+  final RxString spayedNeutered = ''.obs;
+
   Future<void> _pickImage(Rx<File?> imageVar) async {
     final pickedFile = await _picker.pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
@@ -52,82 +57,82 @@ class CreatePetProfileScreen extends StatelessWidget {
 
               // Image Upload
               Obx(() => Row(
-                children: [
-                  for (int i = 0; i < 3; i++)
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => _pickImage(
-                            i == 0 ? pickedImage1 : Rx<File?>(null)),
-                        child: Container(
-                          height: 90,
-                          margin: const EdgeInsets.symmetric(horizontal: 4),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF8E4D8),
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: pickedImage1.value != null && i == 0
-                              ? ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.file(
-                              pickedImage1.value!,
-                              fit: BoxFit.cover,
-                            ),
-                          )
-                              : Center(
-                            child: Icon(
-                              Icons.image,
-                              color: Colors.grey,
+                    children: [
+                      for (int i = 0; i < 3; i++)
+                        Expanded(
+                          child: GestureDetector(
+                            onTap: () => _pickImage(
+                                i == 0 ? pickedImage1 : Rx<File?>(null)),
+                            child: Container(
+                              height: 90,
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF8E4D8),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: pickedImage1.value != null && i == 0
+                                  ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(12),
+                                      child: Image.file(
+                                        pickedImage1.value!,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    )
+                                  : Center(
+                                      child: Icon(
+                                        Icons.image,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                ],
-              )),
+                    ],
+                  )),
 
               const SizedBox(height: 24),
 
               // Total Dogs
               const Text("Total dog", style: TextStyle(fontWeight: FontWeight.bold)),
               Obx(() => Row(
-                children: List.generate(4, (index) {
-                  return Expanded(
-                    child: RadioListTile<int>(
-                      value: index + 1,
-                      groupValue: totalDogs.value,
-                      onChanged: (val) => totalDogs.value = val!,
-                      title: Text("${index + 1} Dog${index > 0 ? 's' : ''}",
-                          style: const TextStyle(fontSize: 12)),
-                    ),
-                  );
-                }),
-              )),
+                    children: List.generate(4, (index) {
+                      return Expanded(
+                        child: RadioListTile<int>(
+                          value: index + 1,
+                          groupValue: totalDogs.value,
+                          onChanged: (val) => totalDogs.value = val!,
+                          title: Text("${index + 1} Dog${index > 0 ? 's' : ''}",
+                              style: const TextStyle(fontSize: 12)),
+                        ),
+                      );
+                    }),
+                  )),
               const SizedBox(height: 10),
 
               // Gender Dropdown
               const Text("Gender", style: TextStyle(fontWeight: FontWeight.bold)),
               const SizedBox(height: 8),
               Obx(() => Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF8E4D8),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    value: gender.value.isEmpty ? null : gender.value,
-                    hint: const Text("Select Gender"),
-                    isExpanded: true,
-                    items: ["Male", "Female"]
-                        .map((e) => DropdownMenuItem(
-                      value: e,
-                      child: Text(e),
-                    ))
-                        .toList(),
-                    onChanged: (val) => gender.value = val ?? '',
-                  ),
-                ),
-              )),
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF8E4D8),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value: gender.value.isEmpty ? null : gender.value,
+                        hint: const Text("Select Gender"),
+                        isExpanded: true,
+                        items: ["Male", "Female"]
+                            .map((e) => DropdownMenuItem(
+                                  value: e,
+                                  child: Text(e),
+                                ))
+                            .toList(),
+                        onChanged: (val) => gender.value = val ?? '',
+                      ),
+                    ),
+                  )),
               const SizedBox(height: 16),
 
               // Breed Input
@@ -144,9 +149,88 @@ class CreatePetProfileScreen extends StatelessWidget {
                     borderSide: BorderSide.none,
                   ),
                   contentPadding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                 ),
               ),
+
+              // Dog Weight Input
+              const SizedBox(height: 16),
+              const Text("Weight (kg)", style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              TextField(
+                controller: weightController,
+                keyboardType: TextInputType.numberWithOptions(decimal: true),
+                decoration: InputDecoration(
+                  hintText: "12.5",
+                  filled: true,
+                  fillColor: const Color(0xFFF8E4D8),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(30),
+                    borderSide: BorderSide.none,
+                  ),
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                ),
+              ),
+
+              // Vaccination Dropdown
+              const SizedBox(height: 16),
+              const Text("Vaccination", style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              Obx(() => Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF8E4D8),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value: vaccination.value.isEmpty ? null : vaccination.value,
+                        hint: const Text("Select Vaccination Status"),
+                        isExpanded: true,
+                        items: [
+                          "Up to date",
+                          "Not vaccinated",
+                          "Partially vaccinated"
+                        ]
+                            .map((e) => DropdownMenuItem(
+                                  value: e,
+                                  child: Text(e),
+                                ))
+                            .toList(),
+                        onChanged: (val) => vaccination.value = val ?? '',
+                      ),
+                    ),
+                  )),
+
+              // Spayed/Neutered Dropdown
+              const SizedBox(height: 16),
+              const Text("Spayed / Neutered",
+                  style: TextStyle(fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              Obx(() => Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF8E4D8),
+                      borderRadius: BorderRadius.circular(30),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        value:
+                            spayedNeutered.value.isEmpty ? null : spayedNeutered.value,
+                        hint: const Text("Select Option"),
+                        isExpanded: true,
+                        items: ["Yes", "No"]
+                            .map((e) => DropdownMenuItem(
+                                  value: e,
+                                  child: Text(e),
+                                ))
+                            .toList(),
+                        onChanged: (val) => spayedNeutered.value = val ?? '',
+                      ),
+                    ),
+                  )),
+
               const SizedBox(height: 16),
 
               // About My Dog
@@ -158,7 +242,7 @@ class CreatePetProfileScreen extends StatelessWidget {
                 maxLines: 4,
                 decoration: InputDecoration(
                   hintText:
-                  "Rocky is a friendly and high-energy pup who loves chasing tennis balls...",
+                      "Rocky is a friendly and high-energy pup who loves chasing tennis balls...",
                   filled: true,
                   fillColor: const Color(0xFFF8E4D8),
                   border: OutlineInputBorder(
