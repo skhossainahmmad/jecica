@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:johnchen0213/core/nav_bar/navbar_screen/navbar_screen.dart';
+import 'package:johnchen0213/core/nav_bar/navbar_screen/sitter_navbar.dart';
 
 import '../../../../core/const/image_path.dart';
 import '../../../../core/global_widegts/custom_button_container.dart';
@@ -131,14 +133,19 @@ class LoginScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20,),
             CustomButtonContainer(
-              text: "Sign in",
-              onTap: () {
-                // Your signup logic
-              },
-              buttonColor: const Color(0xFF995C2D),
-              textColor: Colors.white,
-              borderColor: Colors.transparent,
-            ),
+  text: "Sign in",
+  onTap: () {
+    if (selectedRole.value == "User") {
+      Get.offAll(() => BottomNavbar());  // Navigate to User bottom navbar
+    } else if (selectedRole.value == "Sitter") {
+      Get.offAll(() => SitterNavbar()); // Navigate to Sitter bottom navbar
+    }
+  },
+  buttonColor: const Color(0xFF995C2D),
+  textColor: Colors.white,
+  borderColor: Colors.transparent,
+),
+
             const SizedBox(height: 20),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
