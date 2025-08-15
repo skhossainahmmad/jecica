@@ -9,7 +9,7 @@ class ProfileController extends GetxController {
   final services = [
     {"title": "Boarding", "price": "\$25/day"},
     {"title": "Walking", "price": "\$15/walk"},
-    {"title": "Daycare", "price": "\$20/day"},
+    
   ];
 
   final reviews = [

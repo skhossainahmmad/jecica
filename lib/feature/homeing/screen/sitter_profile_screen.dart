@@ -32,7 +32,9 @@ class SitterProfileScreen extends StatelessWidget {
                   children: [
                     const CircleAvatar(
                       radius: 40,
-                      backgroundImage: AssetImage("assets/images/ethan_walker.png"),
+                      backgroundImage: AssetImage(
+                        "assets/images/ethan_walker.png",
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -51,11 +53,14 @@ class SitterProfileScreen extends StatelessWidget {
               ),
 
               const SizedBox(height: 20),
+              Text(
+                "Services & Reates",
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w400),
+              ),
 
-              // Services & Rates
               const Divider(),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                spacing: 50,
                 children: controller.services
                     .map(
                       (s) => ServiceRateTile(
@@ -65,7 +70,10 @@ class SitterProfileScreen extends StatelessWidget {
                     )
                     .toList(),
               ),
-              const Divider(),
+              const Divider(endIndent: 320),
+
+              Text("Daycare"),
+              Text("\$ 20/day"),
 
               const SizedBox(height: 20),
 
@@ -144,7 +152,7 @@ class SitterProfileScreen extends StatelessWidget {
                     ),
                   ),
                   onPressed: () {
-                    Get.to(()=> SelectPetScreen());
+                    Get.to(() => SelectPetScreen());
                   },
                   child: const Text(
                     "Book Now",
